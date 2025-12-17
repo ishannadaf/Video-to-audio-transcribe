@@ -6,21 +6,21 @@ from modules.utils import format_timestamp
 import os
 
 VIDEO_PATH = "sample.mp4"
-OUTPUT_TXT = "output/enriched_transcript.txt"
+OUTPUT_TXT = "output/text_speech.txt"
 
 def main():
     os.makedirs("output", exist_ok=True)
 
-    print("🔹Extracting audio...")
+    print("Extracting audio...")
     audio_path = extract_audio(VIDEO_PATH)
 
-    print("🔹Transcribing...")
+    print("Transcribing...")
     segments = transcribe_audio(audio_path)
 
-    print("🔹Speaker diarization...")
+    print("Speaker diarization...")
     speakers = diarize(audio_path)
 
-    print("🔹Generating formatted transcript...")
+    print("Generating formatted transcript...")
 
     with open(OUTPUT_TXT, "w", encoding="utf-8") as f:
         for seg in segments:
@@ -36,8 +36,8 @@ def main():
                 f'[Emotion: {emotion}, Tone: {tone}]\n\n'
             )
 
-    print("✅ SUCCESS")
-    print(f"📄 Output saved at: {OUTPUT_TXT}")
+    print("SUCCESS")
+    print(f"Output saved at: {OUTPUT_TXT}")
 
 if __name__ == "__main__":
     main()
